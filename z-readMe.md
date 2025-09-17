@@ -108,3 +108,33 @@ docker compose run --rm medusa \
 10. Login berhasil
 11. ngerjain
 12. Nunggu gajian
+
+# URL:
+base url:
+admin:
+http://localhost:9000/app/categories
+
+db:
+http://localhost:5050/login?next=/
+
+
+# COMMAND
+build:
+docker compose up --build -d
+
+down:
+docker compose down
+
+up:
+docker compose up
+
+up-down:
+docker compose down ; docker compose up
+
+# SETUP PGADMIN
+1. server -> click kana -> register -> register server
+2. (general) Name = same as compose
+3. hostname/address = same as compose
+4. username = same as compose
+5. password = same as compose
+6. DONE, go to db -> schemes -> tables -> click kanan -> View/Edit data
