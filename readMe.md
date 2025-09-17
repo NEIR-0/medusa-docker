@@ -1,105 +1,62 @@
-1. git clone https://github.com/medusajs/medusa-starter-default.git --depth=1 my-medusa-store
-2. cd my-medusa-store
-3. buat file docker-compose.yml, copas ae:
-services:
-  postgres:
-    image: postgres:15-alpine
-    container_name: medusa_postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: medusa-store
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - medusa_network
+<p align="center">
+  <a href="https://www.medusajs.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/59018053/229103275-b5e482bb-4601-46e6-8142-244f531cebdb.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://user-images.githubusercontent.com/59018053/229103726-e5b529a3-9b3f-4970-8a1f-c6af37f087bf.svg">
+    <img alt="Medusa logo" src="https://user-images.githubusercontent.com/59018053/229103726-e5b529a3-9b3f-4970-8a1f-c6af37f087bf.svg">
+    </picture>
+  </a>
+</p>
+<h1 align="center">
+  Medusa
+</h1>
 
-  redis:
-    image: redis:7-alpine
-    container_name: medusa_redis
-    restart: unless-stopped
-    ports:
-      - "6379:6379"
-    networks:
-      - medusa_network
+<h4 align="center">
+  <a href="https://docs.medusajs.com">Documentation</a> |
+  <a href="https://www.medusajs.com">Website</a>
+</h4>
 
-  medusa:
-    build: .
-    container_name: medusa_backend
-    restart: unless-stopped
-    depends_on:
-      - postgres
-      - redis
-    ports:
-      - "9000:9000"
-    environment:
-      - NODE_ENV=development
-      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/medusa-store
-      - REDIS_URL=redis://redis:6379
-    env_file:
-      - .env
-    volumes:
-      - .:/app
-      - /app/node_modules
-    networks:
-      - medusa_network
+<p align="center">
+  Building blocks for digital commerce
+</p>
+<p align="center">
+  <a href="https://github.com/medusajs/medusa/blob/master/CONTRIBUTING.md">
+    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat" alt="PRs welcome!" />
+  </a>
+    <a href="https://www.producthunt.com/posts/medusa"><img src="https://img.shields.io/badge/Product%20Hunt-%231%20Product%20of%20the%20Day-%23DA552E" alt="Product Hunt"></a>
+  <a href="https://discord.gg/xpCwq3Kfn8">
+    <img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg" alt="Discord Chat" />
+  </a>
+  <a href="https://twitter.com/intent/follow?screen_name=medusajs">
+    <img src="https://img.shields.io/twitter/follow/medusajs.svg?label=Follow%20@medusajs" alt="Follow @medusajs" />
+  </a>
+</p>
 
-volumes:
-  postgres_data:
+## Compatibility
 
-networks:
-  medusa_network:
-    driver: bridge
+This starter is compatible with versions >= 2 of `@medusajs/medusa`. 
 
-4. Buat Dockerfile, copas:
-# Gunakan Node versi 20
-FROM node:20-alpine
+## Getting Started
 
-# Set working directory
-WORKDIR /server
+Visit the [Quickstart Guide](https://docs.medusajs.com/learn/installation) to set up a server.
 
-# Copy package.json dan lockfile dulu supaya cache build lebih efisien
-COPY package*.json ./
+Visit the [Docs](https://docs.medusajs.com/learn/installation#get-started) to learn more about our system requirements.
 
-# Install dependencies
-RUN npm install
+## What is Medusa
 
-# Copy semua source code
-COPY . .
+Medusa is a set of commerce modules and tools that allow you to build rich, reliable, and performant commerce applications without reinventing core commerce logic. The modules can be customized and used to build advanced ecommerce stores, marketplaces, or any product that needs foundational commerce primitives. All modules are open-source and freely available on npm.
 
-# Expose port Medusa (default 9000)
-EXPOSE 9000
+Learn more about [Medusa’s architecture](https://docs.medusajs.com/learn/introduction/architecture) and [commerce modules](https://docs.medusajs.com/learn/fundamentals/modules/commerce-modules) in the Docs.
 
-# Tambahkan start script untuk migrate + run
-COPY start.sh /server/start.sh
-RUN chmod +x /server/start.sh
+## Community & Contributions
 
-# Command default
-CMD ["./start.sh"]
+The community and core team are available in [GitHub Discussions](https://github.com/medusajs/medusa/discussions), where you can ask for support, discuss roadmap, and share ideas.
 
-5. buat file start.sh:
-#!/bin/sh
+Join our [Discord server](https://discord.com/invite/medusajs) to meet other community members.
 
-# Run database migrations
-npx medusa db:migrate
+## Other channels
 
-# Start medusa dev server
-npm run start
-
-6. Setup ssl di file medusa-config.ts biar ga ada error ssl:
-projectConfig: {
-  // ...
-  databaseDriverOptions: {
-    ssl: false,
-    sslmode: "disable",
-  },
-
-7. docker compose up --build -d
-8. Kalo udah berhasil build, nanti diminta email password. Darisitu buat admin user sendiri di lokal pake docker(Run commandnya lewat git bash), commandnya:
-docker compose run --rm medusa \
-  npx medusa user -e admin@example.com -p supersecret
-9. Login berhasil
-10. Nunggu gajian
+- [GitHub Issues](https://github.com/medusajs/medusa/issues)
+- [Twitter](https://twitter.com/medusajs)
+- [LinkedIn](https://www.linkedin.com/company/medusajs)
+- [Medusa Blog](https://medusajs.com/blog/)
